@@ -4,34 +4,49 @@
     "title": "MyNewPost",
     "date": "2025-03-07",
     "path": "2025/03/07/MyNewPost/post.md",
-    "excerpt": "                           "
+    "excerpt": "从标识符、关键字开始，记录 Python 基础语法的学习与练习。",
+    "topic": "Python 基础",
+    "category": "语言学习",
+    "caption": "Python notes"
   },
   {
     "slug": "mysecondpost",
     "title": "MySecondPost",
     "date": "2025-03-07",
     "path": "2025/03/07/MySecondPost/post.md",
-    "excerpt": "                             "
+    "excerpt": "这篇记录暂时还没有内容。",
+    "topic": "待续的笔记",
+    "category": "随记",
+    "caption": "Notes to come"
   },
   {
     "slug": "mythird",
     "title": "MyThird",
     "date": "2026-06-21",
     "path": "2026/06/21/MyThird/post.md",
-    "excerpt": "                        "
+    "excerpt": "从单片机概述开始，整理嵌入式处理器的组成与基础知识。",
+    "topic": "嵌入式开发",
+    "category": "技术笔记",
+    "caption": "Embedded systems"
   },
   {
     "slug": "myfourthrecord",
     "title": "MyFourthRecord",
     "date": "2026-06-21",
     "path": "2026/06/21/MyFourthRecord/post.md",
-    "excerpt": "                                "
+    "excerpt": "关于 WebUI 自动化测试的入门记录，以及 Selenium 与浏览器的关系。",
+    "topic": "Selenium 入门",
+    "category": "自动化测试",
+    "caption": "Web automation"
   },
   {
     "slug": "fifthrecord",
     "title": "FifthRecord",
     "date": "2026-06-21",
     "path": "2026/06/21/FifthRecord/post.md",
-    "excerpt": "                               "
+    "excerpt": "整理 C# 的访问修饰符、面向对象、委托与事件，以及常用数据结构。",
+    "topic": "C# 学习笔记",
+    "category": "语言学习",
+    "caption": "C Sharp notes"
   }
 ]

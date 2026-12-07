@@ -1,73 +1,47 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="zh-CN">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="之渡的个人博客">
+  <meta name="description" content="之渡的个人博客，收录学习笔记与技术记录。">
   <meta name="author" content="zhdu">
   <title>归档 - 之渡的博客</title>
+  <script src="/js/theme.js"></script>
   <link rel="stylesheet" href="/css/style.css">
+  <link rel="icon" href="/images/favicon.svg" type="image/svg+xml">
   <link rel="canonical" href="https://zhduferry.github.io/archives/">
   <meta property="og:title" content="归档 - 之渡的博客">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://zhduferry.github.io/archives/">
   <meta property="og:site_name" content="之渡的博客">
-  <meta property="og:description" content="之渡的个人博客">
+  <meta property="og:description" content="之渡的个人博客，收录学习笔记与技术记录。">
+  <script src="/js/script.js" defer></script>
 </head>
-<body>
-
-<nav>
-  <div class="nav-inner">
-    <a class="nav-brand" href="/">之渡的博客</a>
-    <div class="nav-links">
-      <a href="/">首页</a>
-      <a href="/archives/">归档</a>
-      <button id="dark-toggle" aria-label="切换暗黑模式">◐</button>
+<body data-page="archive">
+  <a class="skip-link" href="#main">跳到正文</a>
+  <header class="site-header">
+    <nav class="nav-inner" aria-label="主导航">
+      <a class="nav-brand" href="/" aria-label="之渡的博客首页"><svg class="brand-mark" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><path d="M5 19h22l-5 6H10zM16 5v14M17 6l8 9h-8M7 28c3-2 5 2 9 0s6 2 9 0" stroke-linecap="round" stroke-linejoin="round"/></svg><span>之渡</span></a>
+      <div class="nav-links">
+        <a href="/">首页</a>
+        <a href="/archives/" aria-current="page">归档</a>
+        <button id="dark-toggle" type="button" aria-label="切换深色模式" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 0 1 0 16z" fill="currentColor" stroke="none"/></svg></button>
+      </div>
+    </nav>
+  </header>
+  <main id="main">
+    <header class="page-intro"><p class="eyebrow">ARCHIVE / 文章归档</p><h1>写过的，都在这里。</h1><p id="archive-count">学习与实践，按时间慢慢积累。</p></header>
+    <div class="archive-content" id="archive-content" aria-live="polite"><p class="status-note">正在整理笔记…</p></div>
+    <noscript><p class="status-note">请启用 JavaScript 查看文章归档。</p></noscript>
+  </main>
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-top">
+        <div><a class="footer-brand" href="/">之渡的博客</a><p class="footer-caption">学习、实践，以及沿途的记录。</p></div>
+        <div class="footer-links"><a href="/archives/">全部文章</a><a href="https://github.com/zhduferry">GitHub ↗</a></div>
+      </div>
+      <p class="copyright">© 2025–2026 zhdu · 之渡的个人博客</p>
     </div>
-    <input type="range" id="glass-slider" min="0.1" max="1" step="0.01" value="0.88" title="透明度">
-  </div>
-</nav>
-
-<main id="archive-content">
-  <p style="text-align:center;color:var(--text-secondary)">加载中…</p>
-</main>
-
-<footer>
-  <p>&copy; 2025 zhdu · 之渡的个人博客 · <a href="https://github.com/zhduferry">GitHub</a></p>
-</footer>
-
-<script src="/js/script.js"></script>
-<script>
-(async () => {
-  try {
-    const res = await fetch('/posts/posts.json');
-    const posts = await res.json();
-    const main = document.getElementById('archive-content');
-    if (!posts.length) { main.innerHTML = '<p style="text-align:center;color:var(--text-secondary)">暂无文章</p>'; return; }
-
-    // 按年分组
-    const byYear = {};
-    posts.forEach(p => {
-      const year = p.date.substring(0, 4);
-      if (!byYear[year]) byYear[year] = [];
-      byYear[year].push(p);
-    });
-
-    let html = '';
-    Object.keys(byYear).sort().reverse().forEach(year => {
-      html += '<h2 class="archive-year">' + year + '</h2><ul class="archive-list">';
-      byYear[year].forEach(p => {
-        const d = p.date.substring(5);
-        html += '<li class="archive-item"><span class="date">' + d + '</span><a href="/' + p.path.replace('post.md', '') + '">' + p.title + '</a></li>';
-      });
-      html += '</ul>';
-    });
-    main.innerHTML = html;
-  } catch(e) {
-    document.getElementById('archive-content').innerHTML = '<p style="text-align:center;color:var(--text-secondary)">加载失败</p>';
-  }
-})();
-</script>
+  </footer>
 </body>
 </html>
-

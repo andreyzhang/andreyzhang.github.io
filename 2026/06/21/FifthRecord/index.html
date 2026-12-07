@@ -1,81 +1,52 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="zh-CN">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="之渡的个人博客">
+  <meta name="description" content="之渡的个人博客，收录学习笔记与技术记录。">
   <meta name="author" content="zhdu">
-  <title>MyNewPost - 之渡的博客</title>
+  <title>FifthRecord - 之渡的博客</title>
+  <script src="/js/theme.js"></script>
   <link rel="stylesheet" href="/css/style.css">
-  <link rel="canonical" href="https://zhduferry.github.io/2025/03/07/MyNewPost/">
-  <meta property="og:title" content="MyNewPost">
+  <link rel="icon" href="/images/favicon.svg" type="image/svg+xml">
+  <link rel="canonical" href="https://zhduferry.github.io/2026/06/21/FifthRecord/">
+  <meta property="og:title" content="FifthRecord - 之渡的博客">
   <meta property="og:type" content="article">
-  <meta property="og:url" content="https://zhduferry.github.io/2025/03/07/MyNewPost/">
+  <meta property="og:url" content="https://zhduferry.github.io/2026/06/21/FifthRecord/">
   <meta property="og:site_name" content="之渡的博客">
-  <meta property="og:description" content="之渡的个人博客">
+  <meta property="og:description" content="之渡的个人博客，收录学习笔记与技术记录。">
+  <script src="/js/vendor/marked.min.js" defer></script>
+  <script src="/js/script.js" defer></script>
 </head>
-<body>
-
-<nav>
-  <div class="nav-inner">
-    <a class="nav-brand" href="/">之渡的博客</a>
-    <div class="nav-links">
-      <a href="/">首页</a>
-      <a href="/archives/">归档</a>
-      <button id="dark-toggle" aria-label="切换暗黑模式">◐</button>
+<body data-page="post" data-slug="fifthrecord">
+  <a class="skip-link" href="#main">跳到正文</a>
+  <header class="site-header">
+    <nav class="nav-inner" aria-label="主导航">
+      <a class="nav-brand" href="/" aria-label="之渡的博客首页"><svg class="brand-mark" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><path d="M5 19h22l-5 6H10zM16 5v14M17 6l8 9h-8M7 28c3-2 5 2 9 0s6 2 9 0" stroke-linecap="round" stroke-linejoin="round"/></svg><span>之渡</span></a>
+      <div class="nav-links">
+        <a href="/">首页</a>
+        <a href="/archives/">归档</a>
+        <button id="dark-toggle" type="button" aria-label="切换深色模式" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 0 1 0 16z" fill="currentColor" stroke="none"/></svg></button>
+      </div>
+    </nav>
+  </header>
+  <main id="main" class="article-main">
+    <a class="back-link" href="/archives/">← 返回全部文章</a>
+    <article>
+      <header class="article-header"><h1 id="post-title">FifthRecord</h1><p class="meta" id="post-meta">2026.06.21 · zhdu · 语言学习</p></header>
+      <div id="post-body" class="post-body" aria-live="polite"><p class="status-note">正在翻开笔记…</p></div>
+      <noscript><p class="status-note">请启用 JavaScript 阅读正文，或<a href="/2026/06/21/FifthRecord/post.md">查看 Markdown 原文</a>。</p></noscript>
+      <nav class="post-nav" id="post-nav" aria-label="文章翻页"></nav>
+    </article>
+  </main>
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-top">
+        <div><a class="footer-brand" href="/">之渡的博客</a><p class="footer-caption">学习、实践，以及沿途的记录。</p></div>
+        <div class="footer-links"><a href="/archives/">全部文章</a><a href="https://github.com/zhduferry">GitHub ↗</a></div>
+      </div>
+      <p class="copyright">© 2025–2026 zhdu · 之渡的个人博客</p>
     </div>
-    <input type="range" id="glass-slider" min="0.1" max="1" step="0.01" value="0.88" title="透明度">
-  </div>
-</nav>
-
-<main>
-  <article>
-    <header>
-      <h1 id="post-title">MyNewPost</h1>
-      <div id="post-meta" class="meta">2025-03-07 &middot; zhdu</div>
-    </header>
-    <div id="post-body" class="post-body">加载中…</div>
-    <nav class="post-nav" id="post-nav"></nav>
-  </article>
-</main>
-
-<footer>
-  <p>&copy; 2025 zhdu · 之渡的个人博客 · <a href="https://github.com/zhduferry">GitHub</a></p>
-</footer>
-
-<script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
-<script src="/js/script.js"></script>
-<script>
-const SLUG = 'fifthrecord';
-(async () => {
-  try {
-    const res = await fetch('/posts/posts.json');
-    const posts = await res.json();
-    const meta = posts.find(p => p.slug === SLUG);
-    if (!meta) { document.getElementById('post-body').textContent = '文章未找到'; return; }
-
-    document.title = meta.title + ' - 之渡的博客';
-    document.getElementById('post-title').textContent = meta.title;
-    document.getElementById('post-meta').textContent = meta.date + ' · zhdu';
-    document.querySelector('link[rel="canonical"]').href = 'https://zhduferry.github.io/' + meta.path.replace('post.md', '');
-
-    const idx = posts.indexOf(meta);
-    const prev = idx < posts.length - 1 ? posts[idx + 1] : null;
-    const next = idx > 0 ? posts[idx - 1] : null;
-    const nav = document.getElementById('post-nav');
-    if (prev) nav.innerHTML += '<span class="prev"><a href="/' + prev.path.replace('post.md', '') + '">&larr; ' + prev.title + '</a></span>';
-    else nav.innerHTML += '<span class="prev"></span>';
-    if (next) nav.innerHTML += '<span class="next"><a href="/' + next.path.replace('post.md', '') + '">' + next.title + ' &rarr;</a></span>';
-    else nav.innerHTML += '<span class="next"></span>';
-
-    const md = await fetch('/' + meta.path);
-    const text = await md.text();
-    document.getElementById('post-body').innerHTML = marked.parse(text);
-  } catch(e) {
-    document.getElementById('post-body').textContent = '加载失败: ' + e.message;
-  }
-})();
-</script>
+  </footer>
 </body>
 </html>
-
